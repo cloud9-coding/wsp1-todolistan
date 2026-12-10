@@ -1,0 +1,22 @@
+<% todo = @todo || {} %>
+<% selected = @selected || [] %>
+
+<label for="name">Titel</label>
+<input id="name" name="name" value="<%= h todo['name'] %>" required>
+
+<label for="description">Beskrivning</label>
+<textarea id="description" name="description" rows="2"><%= h todo['description'] %></textarea>
+
+<fieldset>
+  <legend>Kategorier</legend>
+  <% @categories.each do |category| %>
+    <label>
+      <input type="checkbox" name="category_ids[]" value="<%= category['id'] %>" <%= 'checked' if selected.include?(category) %>>
+      <%= h category['name'] %>
+    </label>
+  <% end %>
+</fieldset>
+
+<% if todo['id'] %>
+  <label><input type="checkbox" name="completed" value="1" <%= 'checked' if todo['completed'] == 1 %>> Färdig</label>
+<% end %>

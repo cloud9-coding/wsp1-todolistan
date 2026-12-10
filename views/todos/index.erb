@@ -1,1 +1,39 @@
-<img src="/img/glhf.png">
+<main class="columns">
+  <section>
+    <% if @category %>
+      <h1><%= h @category['name'] %></h1>
+    <% end %>
+    <% ['Todo', 'Färdiga'].each_with_index do |title, status| %>
+      <h2><%= title %></h2>
+      <div class="cards">
+        <% @todos.each do |todo| %>
+          <% next if todo['completed'] != status %>
+          <% id = todo['id'] %>
+          <% done = todo['completed'] == 1 %>
+          <article class="card <%= 'done' if done %>">
+            <h3><a href="/todos/<%= id %>"><%= h todo['name'] %></a></h3>
+            <p><%= h todo['description'] %></p>
+            <p class="category">
+              <% todo['categories'].each do |category| %>
+                <%= h category['name'] %>
+              <% end %>
+            </p>
+            <form action="/todos/<%= id %>/delete" method="post">
+              <button>Ta bort</button>
+              <button formaction="/todos/<%= id %>/update" name="status" value="<%= done ? 0 : 1 %>"><%= done ? 'Ofärdig' : 'Färdig' %></button>
+              <a href="/todos/<%= id %>/edit">Ändra</a>
+            </form>
+          </article>
+        <% end %>
+      </div>
+    <% end %>
+  </section>
+
+  <aside>
+    <h2>Ny todo!</h2>
+    <form class="panel" action="/todos" method="post">
+      <%= erb :'todos/fields', layout: false %>
+      <button>Spara</button>
+    </form>
+  </aside>
+</main>

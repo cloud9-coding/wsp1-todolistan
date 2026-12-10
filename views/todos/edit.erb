@@ -1,0 +1,8 @@
+<main>
+  <h1>Ändra uppgift</h1>
+  <form class="panel" action="/todos/<%= @todo['id'] %>/update" method="post">
+    <%= erb :'todos/fields', layout: false %>
+    <button type="submit">Spara ändringar</button>
+  </form>
+  <a href="/todos/<%= @todo['id'] %>">Till uppgiften</a>
+</main>

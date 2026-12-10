@@ -1,0 +1,21 @@
+<main class="columns">
+  <section>
+    <h2>Alla kategorier</h2>
+    <div class="panel">
+      <% @categories.each do |category| %>
+        <form class="category-row" action="/categories/<%= category['id'] %>/delete" method="post">
+          <a href="/todos?category=<%= category['id'] %>"><%= h category['name'] %></a>
+          <button>Ta bort</button>
+        </form>
+      <% end %>
+    </div>
+  </section>
+  <section>
+    <h2>Ny kategori</h2>
+    <form class="panel" action="/categories" method="post">
+      <label for="name">Namn på kategori</label>
+      <input id="name" name="name" required>
+      <button>Färdig</button>
+    </form>
+  </section>
+</main>

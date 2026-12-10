@@ -1,7 +1,72 @@
 body {
-  font-family: sans-serif;
-  color: #666;
-  background-color: #f1f1f1;
-  font-size: x-large;
-  margin: 1em;
+  font-family: Arial, sans-serif;
+  color: yellow;
+  background: url(./img/4k-beach-tropical-island-kkmmigyqbuymrph4.jpg) center / cover no-repeat;
+  min-height: 100vh;
+  margin: 0;
+  backdrop-filter: blur(5px);
+}
+
+header, main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 16px;
+}
+
+nav {
+  background: #ffffffb3;
+  padding: 10px;
+}
+
+nav a {
+  color: black;
+  margin-right: 10px;
+}
+
+.columns, .cards {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
+.columns {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+
+.card, .panel {
+  padding: 16px;
+  border-radius: 10px;
+}
+
+.card {
+  color: #333;
+  background: white;
+  align-self: stretch;
+  overflow-wrap: anywhere;
+}
+
+.card h3 { margin-top: 0; }
+.card a, .category { color: #555; }
+.done h3 { text-decoration: line-through; }
+
+.panel { background: #164e58; }
+.panel a { color: white; }
+.panel label { display: block; }
+.panel input:not([type="checkbox"]), .panel textarea {
+  box-sizing: border-box;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.panel > button { margin-top: 8px; width: 100%; }
+.category-row { margin-bottom: 5px; }
+button { cursor: pointer; }
+
+@media (max-width: 680px) {
+  .columns { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 400px) {
+  .cards { grid-template-columns: 1fr; }
 }

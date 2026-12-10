@@ -1,0 +1,15 @@
+<main>
+  <h1><%= h @todo['name'] %></h1>
+  <p><%= h @todo['description'] %></p>
+  <p><%= @todo['completed'] == 1 ? 'Färdig' : 'Ofärdig' %></p>
+  <% unless @categories.empty? %>
+    <p>Kategorier:</p>
+    <ul>
+      <% @categories.each do |category| %>
+        <li><%= h category['name'] %></li>
+      <% end %>
+    </ul>
+  <% end %>
+  <a href="/todos/<%= @todo['id'] %>/edit">Ändra</a>
+  <a href="/todos">Till listan</a>
+</main>

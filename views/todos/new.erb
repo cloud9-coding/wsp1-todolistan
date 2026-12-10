@@ -1,0 +1,8 @@
+<main>
+  <h1>Ny uppgift</h1>
+  <form class="panel" action="/todos" method="post">
+    <%= erb :'todos/fields', layout: false %>
+    <button type="submit">Spara</button>
+  </form>
+  <a href="/todos">Till listan</a>
+</main>
